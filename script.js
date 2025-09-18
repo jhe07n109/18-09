@@ -1,49 +1,79 @@
-//VARIAVEL DE CONTOLE DO LOOP PRINCIPAL
-let condicao = true;
-//ARMAZENA OS DADOS DO USUARI CADASTRADO
-let usuario = {
-    nome: "",  //NOME DO USUARIO
-    senha: ""  //SENHA DO USUARIO
+// Funções das operações matemáticas
+function soma(n1, n2) {
+  if (isNaN(n1) || isNaN(n2)) {
+    alert("Digite apenas números válidos!");
+  } else {
+    alert("O Resultado da soma é: " + (n1 + n2));
+  }
 }
-//ENQUANTO A CONDICAO FOR VERDADEIRA O SISTEMA CONTINUA RODANDO
-while (condicao) {
-    //EXIBE UM MENU DE OPCAO PRO USUARIO ESCOLHER
-    let resposta = prompt(
-        "Bem-vindo ao nosso sistema!\n" +
-        "Escolha uma opcao:\n" +
-        "1-Cadastrar\n" +
-        "2-Entrar\n" +
-        "3-Sair"
-    )
-}
-//SE A RESPOSTA FOR CADASTRAR OU 1 ELE ENTRA NA OPCAO
-if (resposta == "cadastrar" || resposta == "1") {
-    let nomePrompt = prompt("Digite um nome bem legal: ") //PEDE O NOME
-    if (nomePrompt != "") { //VERIFICA SE O NOME NAO ESTA VAZIO
-        usuario.nome = nomePrompt //SALVA O NOME DO USUARIO
-        usuario.senha = senhaPrompt
-        alert("Seja bem vindo ao nosso sistema " + usuario.nome)
-    } else {
-        alert("Digite alguma coisa n prompt!!") // CASO O USUARIO NAO DIGITE NADA 
-    }
 
+function sub(n1, n2) {
+  if (isNaN(n1) || isNaN(n2)) {
+    alert("Digite apenas números válidos!");
+  } else {
+    alert("O Resultado da subtração é: " + (n1 - n2));
+  }
 }
-//SE A RESPOSTA FOR ENTRAR OU 2 ELE ENTRA NA OPCAO  
-else if (resposta == "entrar" || resposta == 2) {
-    let nomePrompt = prompt("Digite seu nome de usuario: ")
-    if (nomePrompt == usuario.nome) { //VERIFICA SE O NOME EXISTE 
-        let senhaPrompt = prompt("Digite sua senha: ")
-        if (senhaPrompt == usuario.senha) // CONFERE SE A SENHA ESTA CORRETA
-    }else {
-        alert("Nome de usuario nao encontrado em nosso banco!!")
-    }
+
+function multi(n1, n2) {
+  if (isNaN(n1) || isNaN(n2)) {
+    alert("Digite apenas números válidos!");
+  } else {
+    alert("O Resultado da multiplicação é: " + (n1 * n2));
+  }
 }
-// SE A RESPOSTA  FOR SAIR OU 3 
-else if (resposta == "sair || resposta == 3") {
-    alert("Ate logo!!")
-    condicao = false // FAZ O LOOP PRA ENCERRAR O SISTEMA 
+
+function div(n1, n2) {
+  if (isNaN(n1) || isNaN(n2)) {
+    alert("Digite apenas números válidos!");
+  } else if (n2 === 0) {
+    alert("Não é possível dividir por zero!");
+  } else {
+    alert("O Resultado da divisão é: " + (n1 / n2));
+  }
 }
-else {
-    // CASO O USUARIO DIGITE ALGO INVALIDO 
-    alert("Digite alguma das opcoes presentes no sistema!!")
+
+// Função para pedir os números
+function numbers() {
+  let n1 = Number(prompt("Digite o primeiro número:"));
+  let n2 = Number(prompt("Digite o segundo número:"));
+  return [n1, n2];
+}
+
+// Menu interativo
+let active = true;
+
+while (active) {
+  let response = prompt(
+    "Digite a operação:\n" +
+    "1 - Somar\n" +
+    "2 - Multiplicar\n" +
+    "3 - Dividir\n" +
+    "4 - Subtrair\n" +
+    "5 - Sair"
+  );
+
+  if (response === "1" || response.toLowerCase() === "somar" || response.toLowerCase() === "soma") {
+    let [n1, n2] = numbers();
+    soma(n1, n2);
+  } 
+  else if (response === "2" || response.toLowerCase() === "multiplicar" || response.toLowerCase() === "multiplicação") {
+    let [n1, n2] = numbers();
+    multi(n1, n2);
+  } 
+  else if (response === "3" || response.toLowerCase() === "dividir" || response.toLowerCase() === "divisão") {
+    let [n1, n2] = numbers();
+    div(n1, n2);
+  } 
+  else if (response === "4" || response.toLowerCase() === "subtrair" || response.toLowerCase() === "subtração") {
+    let [n1, n2] = numbers();
+    sub(n1, n2);
+  } 
+  else if (response === "5" || response.toLowerCase() === "sair") {
+    alert("Até logo!");
+    active = false;
+  } 
+  else {
+    alert("Digite uma opção válida!");
+  }
 }
